@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dream to Lapland ❄</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:#f7f9fc;color:#17324b}
+:root{--navy:#102d49;--ice:#eaf4fa;--berry:#742a47;--pink:#ead7e0;--white:#fff}
+nav{position:fixed;top:0;width:100%;padding:17px 6%;display:flex;align-items:center;justify-content:space-between;background:#0d2449d9;backdrop-filter:blur(14px);z-index:20;color:white}
+.brand{font-family:'Playfair Display',serif;font-size:1.2rem;letter-spacing:.5px}
+nav .links{display:flex;gap:24px}
+nav a{color:white;text-decoration:none;font-size:.88rem;opacity:.9}
+nav a:hover{opacity:1;color:#e8c9d8}
+.hero{min-height:92vh;padding:115px 6% 70px;display:flex;align-items:center;position:relative;color:white;background:linear-gradient(90deg,#071a35d9 0%,#102c4c80 52%,#0c23472a),url('https://images.unsplash.com/photo-1792442454910-c041cd088c9a?auto=format&fit=crop&w=2000&q=85') center/cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#081c35a6,transparent 50%);pointer-events:none}
+.hero-content{position:relative;z-index:2;max-width:690px}
+.kicker{text-transform:uppercase;letter-spacing:4px;font-size:.76rem;color:#d7edff;margin-bottom:16px}
+h1{font-family:'Playfair Display',serif;font-size:clamp(3.2rem,8vw,7rem);line-height:.98;margin-bottom:22px}
+h1 em{font-weight:500;color:#e7f4ff}
+.hero p{font-size:1.1rem;line-height:1.8;max-width:560px;color:#f1f7ff}
+.btn{border:0;border-radius:40px;padding:14px 22px;font:inherit;font-weight:700;cursor:pointer;transition:.25s}
+.btn:hover{transform:translateY(-3px)}
+.primary{background:var(--berry);color:white;box-shadow:0 9px 25px #4e193c60}
+.light{background:white;color:var(--navy)}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero-photo{position:absolute;z-index:2;right:7%;bottom:5%;width:min(340px,28vw);height:420px;border:8px solid #ffffffa8;border-radius:180px 180px 25px 25px;overflow:hidden;box-shadow:0 25px 70px #06182d80}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 35%}
+section{padding:85px 6%}
+.section-head{text-align:center;margin-bottom:38px}
+.section-head .kicker{color:#7b4762}
+h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3.1rem);color:var(--navy)}
+.section-head p{margin:12px auto 0;color:#6b8094;max-width:600px;line-height:1.7}
+.intro{background:#f7f9fc}
+.intro-grid{max-width:1160px;margin:auto;display:grid;grid-template-columns:1fr 1.1fr;gap:42px;align-items:center}
+.intro-image{height:440px;border-radius:26px;overflow:hidden;box-shadow:0 20px 50px #163a551b}
+.intro-image img{width:100%;height:100%;object-fit:cover}
+.intro-copy .kicker{color:#8b5773}
+.intro-copy h2{text-align:left;margin-bottom:17px}
+.intro-copy p{line-height:1.85;color:#62788d;margin-bottom:14px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:1250px;margin:auto}
+.card{background:white;border-radius:22px;overflow:hidden;box-shadow:0 12px 35px #15344c12;transition:.28s}
+.card:hover{transform:translateY(-7px);box-shadow:0 18px 42px #15344c20}
+.card-img{height:235px;overflow:hidden;position:relative}
+.card-img img{width:100%;height:100%;object-fit:cover;transition:.45s}
+.card:hover .card-img img{transform:scale(1.06)}
+.tag{position:absolute;left:15px;top:15px;background:#102d49d9;color:white;padding:7px 11px;border-radius:30px;font-size:.76rem}
+.card-body{padding:23px}
+.card h3{font-family:'Playfair Display',serif;font-size:1.4rem;color:#193d5b;margin-bottom:9px}
+.card p{color:#6a7f91;line-height:1.65;font-size:.94rem;min-height:75px}
+.card button{margin-top:15px;background:#f0e2e9;color:#742a47;padding:10px 16px}
+.facts{background:linear-gradient(145deg,#e8f3fa,#f7f8fc)}
+.fact-grid{max-width:1200px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.fact{background:#ffffffc9;border:1px solid #ffffff;border-radius:19px;padding:22px;min-height:210px}
+.fact .icon{font-size:1.7rem}
+.fact h3{font-family:'Playfair Display',serif;color:#742a47;font-size:1.12rem;margin:12px 0}
+.fact p{color:#60788c;line-height:1.65;font-size:.9rem}
+.wishlist{background:linear-gradient(120deg,#17324b,#51233f);color:white}
+.wishlist h2{color:white}
+.wish-wrap{max-width:1000px;margin:auto;text-align:center}
+.wish-wrap>p{max-width:650px;margin:13px auto 32px;color:#f2e9ef;line-height:1.8}
+.wish-list{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;text-align:left}
+.wish{padding:17px 20px;border:1px solid #ffffff44;background:#ffffff10;border-radius:15px;display:flex;gap:12px;align-items:center}
+.wish input{accent-color:#e9bcd2;width:18px;height:18px}
+.gallery{max-width:1250px;margin:auto;display:grid;grid-template-columns:1.2fr 1fr 1fr;grid-template-rows:240px 240px;gap:14px}
+.gallery img{width:100%;height:100%;object-fit:cover;border-radius:20px}
+.gallery img:first-child{grid-row:span 2}
+footer{padding:28px;text-align:center;color:#71869a;background:#f7f9fc;font-size:.88rem}
+.modal{position:fixed;inset:0;background:#071b31b8;z-index:50;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.show{display:flex}
+.modal-box{max-width:520px;width:100%;background:#f8fbfe;border-radius:25px;padding:32px;text-align:center}
+.modal-box .emoji{font-size:2.6rem}
+.modal-box h3{font-family:'Playfair Display',serif;color:#17324b;font-size:1.8rem;margin:10px 0}
+.modal-box p{color:#60788c;line-height:1.8;margin-bottom:22px}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}
+.flake{position:absolute;top:-10px;color:#fff;text-shadow:0 0 6px #c7eaff;animation:fall linear infinite;opacity:.7}
+@keyframes fall{to{transform:translateY(110vh) translateX(25px);opacity:.1}}
+@media(max-width:900px){.hero-photo{width:260px;height:320px;right:4%;opacity:.85}.hero-content{max-width:60%}.cards{grid-template-columns:repeat(2,1fr)}.fact-grid{grid-template-columns:repeat(2,1fr)}.gallery{grid-template-columns:1fr 1fr;grid-template-rows:200px 200px}.gallery img:first-child{grid-row:span 2}}
+@media(max-width:650px){nav{padding:14px 5%}.brand{font-size:1rem}nav .links{gap:10px}nav a{font-size:.73rem}.hero{min-height:90vh;padding:105px 6% 55px;background-position:60% center}.hero-photo{display:none}.hero-content{max-width:100%}.hero p{font-size:1rem}.intro-grid{grid-template-columns:1fr}.intro-image{height:330px}.cards{grid-template-columns:1fr}.card p{min-height:0}.fact-grid{grid-template-columns:1fr 1fr}.fact{min-height:0}.wish-list{grid-template-columns:1fr}.gallery{grid-template-columns:1fr 1fr;grid-template-rows:160px 160px}.gallery img:first-child{grid-row:span 2}section{padding:62px 5%}}
+</style>
+</head>
+<body>
+<div class="snow" id="snow"></div>
+<nav>
+ <div class="brand">❄ DREAM TO LAPLAND</div>
+ <div class="links"><a href="#about">About</a><a href="#discover">Discover</a><a href="#facts">Facts</a><a href="#wishlist">Wishlist</a></div>
+</nav>
+
+<header class="hero">
+ <div class="hero-content">
+  <div class="kicker">My winter dream destination</div>
+  <h1>Welcome to<br><em>Lapland</em> ❄</h1>
+  <p>A world of snowy forests, dancing Northern Lights, reindeer and Christmas magic. Explore the place I dream of visiting one day.</p>
+  <div class="hero-buttons"><button class="btn primary" onclick="document.querySelector('#discover').scrollIntoView()">Start exploring ✨</button><button class="btn light" onclick="openFact('dream')">A little secret ♡</button></div>
+ </div>
+ <div class="hero-photo"><img src="winter_portrait.png" alt="My winter Lapland dream portrait"></div>
+</header>
+
+<section class="intro" id="about">
+ <div class="intro-grid">
+  <div class="intro-image"><img src="https://images.unsplash.com/photo-1792442454910-c041cd088c9a?auto=format&fit=crop&w=1300&q=85" alt="Aurora over a snowy Lapland forest"></div>
+  <div class="intro-copy"><div class="kicker">A place beyond imagination</div><h2>Why Lapland?</h2>
+   <p>Lapland is a magical northern region where winter feels like a fairytale. Think silent forests, tiny cabins glowing in the snow, and skies painted with green and violet lights.</p>
+   <p>This little website is my travel wishlist — a collection of places, surprising facts, and dreams I hope to experience someday.</p>
+   <button class="btn primary" onclick="openFact('lapland')">Discover a secret</button>
+  </div>
+ </div>
+</section>
+
+<section id="discover">
+ <div class="section-head"><div class="kicker">Explore the magic</div><h2>Places & experiences</h2><p>Tap a card to reveal a tiny surprise. There is more to Lapland than snow!</p></div>
+ <div class="cards">
+  <article class="card"><div class="card-img"><img src="https://images.unsplash.com/photo-1792442454910-c041cd088c9a?auto=format&fit=crop&w=1000&q=85" alt="Northern lights over snowy cabins"><span class="tag">01 · Sky magic</span></div><div class="card-body"><h3>Northern Lights</h3><p>Green ribbons dance across the Arctic sky. Sometimes they turn violet, pink or red.</p><button class="btn" onclick="openFact('aurora')">Discover the secret →</button></div></article>
+  <article class="card"><div class="card-img"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Santa_Claus_Village_01.jpg?width=1200" alt="Snowy Santa Claus Village in Rovaniemi"><span class="tag">02 · Christmas all year</span></div><div class="card-body"><h3>Santa Claus Village</h3><p>Meet Santa in Rovaniemi — yes, even outside December!</p><button class="btn" onclick="openFact('santa')">Discover the secret →</button></div></article>
+  <article class="card"><div class="card-img"><img src="https://images.unsplash.com/photo-1707822906785-78e5d288f783?auto=format&fit=crop&w=1000&q=85" alt="Reindeer walking in snow"><span class="tag">03 · Arctic wildlife</span></div><div class="card-body"><h3>Reindeer</h3><p>In Lapland, reindeer are part of everyday life — and each one has its own antlers.</p><button class="btn" onclick="openFact('reindeer')">Discover the secret →</button></div></article>
+  <article class="card"><div class="card-img"><img src="https://images.unsplash.com/photo-1704400132804-ae6db8ebf636?auto=format&fit=crop&w=1000&q=85" alt="Husky dogs pulling a sled in Lapland"><span class="tag">04 · Snow adventure</span></div><div class="card-body"><h3>Husky Safari</h3><p>Feel the rush as a team of energetic huskies pulls a sled through a snowy forest.</p><button class="btn" onclick="openFact('husky')">Discover the secret →</button></div></article>
+  <article class="card"><div class="card-img"><img src="https://images.unsplash.com/photo-1756212883387-6afe05c82756?auto=format&fit=crop&w=1000&q=85" alt="Snowy Lapland reindeer"><span class="tag">05 · Winter wonder</span></div><div class="card-body"><h3>Life in the Arctic</h3><p>Snow changes the landscape into a quiet, sparkling world with blue twilight.</p><button class="btn" onclick="openFact('winter')">Discover the secret →</button></div></article>
+  <article class="card"><div class="card-img"><img src="https://images.unsplash.com/photo-1792442454910-c041cd088c9a?auto=format&fit=crop&w=1000&q=85" alt="Aurora and cabin in Lapland"><span class="tag">06 · Cozy escape</span></div><div class="card-body"><h3>Glass Igloos</h3><p>Sleep beneath a glass roof and watch the sky without stepping outside into the cold.</p><button class="btn" onclick="openFact('igloo')">Discover the secret →</button></div></article>
+ </div>
+</section>
+
+<section class="facts" id="facts">
+ <div class="section-head"><div class="kicker">Tiny facts · Big wonder</div><h2>Did you know?</h2><p>Quick facts that make Lapland even more fascinating.</p></div>
+ <div class="fact-grid">
+  <div class="fact"><div class="icon">🦌</div><h3>Reindeer everywhere</h3><p>Finland’s northern region is home to a large reindeer population — they may wander across roads, so drivers watch carefully.</p></div>
+  <div class="fact"><div class="icon">🌌</div><h3>Colorful sky</h3><p>Aurora can appear green, pink, purple or red. The colors depend on gases and altitude in the atmosphere.</p></div>
+  <div class="fact"><div class="icon">🎅</div><h3>Santa’s hometown</h3><p>Rovaniemi is promoted as Santa Claus’s official hometown, and Santa Claus Village welcomes visitors all year.</p></div>
+  <div class="fact"><div class="icon">🌙</div><h3>Polar night</h3><p>In far-northern places, the sun can stay below the horizon for a period in winter — but twilight still paints the sky.</p></div>
+ </div>
+</section>
+
+<section id="gallery">
+ <div class="section-head"><div class="kicker">Snowy moments</div><h2>Dream gallery</h2><p>Some views I would love to see with my own eyes.</p></div>
+ <div class="gallery">
+  <img src="https://images.unsplash.com/photo-1792442454910-c041cd088c9a?auto=format&fit=crop&w=1200&q=85" alt="Aurora over Lapland cabin">
+  <img src="https://images.unsplash.com/photo-1707822906785-78e5d288f783?auto=format&fit=crop&w=900&q=85" alt="Reindeer in winter">
+  <img src="https://images.unsplash.com/photo-1704400132804-ae6db8ebf636?auto=format&fit=crop&w=900&q=85" alt="Husky dogs">
+  <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Santa_Claus_Village_01.jpg?width=1000" alt="Santa Claus Village">
+  <img src="winter_portrait.png" alt="Winter dream portrait">
+ </div>
+</section>
+
+<section class="wishlist" id="wishlist">
+ <div class="wish-wrap"><div class="kicker">My someday list</div><h2>My Lapland Wishlist ♡</h2><p>Little dreams I hope to turn into real memories one day. Tick them off as you imagine your own journey.</p>
+  <div class="wish-list">
+   <label class="wish"><input type="checkbox"> See the Northern Lights with my own eyes</label>
+   <label class="wish"><input type="checkbox"> Meet Santa Claus</label>
+   <label class="wish"><input type="checkbox"> Feed a reindeer</label>
+   <label class="wish"><input type="checkbox"> Ride a husky sled</label>
+   <label class="wish"><input type="checkbox"> Sleep in a glass igloo</label>
+   <label class="wish"><input type="checkbox"> Walk through a snowy pine forest</label>
+  </div>
+ </div>
+</section>
+<footer>Made with a winter dream ❄ · Photo sources: Unsplash and Wikimedia Commons</footer>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeFact()"><div class="modal-box"><div class="emoji" id="mEmoji">✨</div><h3 id="mTitle">A little secret</h3><p id="mText"></p><button class="btn primary" onclick="closeFact()">Back to exploring ♡</button></div></div>
+<script>
+const secrets={
+ dream:{emoji:"💌",title:"A note to future me",text:"One day, I hope I’ll open this page from Lapland itself. Until then, every little dream is a reason to keep going."},
+ lapland:{emoji:"🧭",title:"Where is Lapland?",text:"Lapland is a northern region stretching across parts of Finland, Sweden, Norway and Russia. The Finnish part is especially famous for winter experiences."},
+ aurora:{emoji:"🌌",title:"Aurora secret",text:"The Northern Lights happen when particles from the Sun interact with gases in Earth’s atmosphere. Oxygen often creates green light; other conditions can create pink, purple or red."},
+ santa:{emoji:"🎅",title:"Santa’s secret",text:"Santa Claus Village in Rovaniemi sits on the Arctic Circle and is open throughout the year. You can even visit Santa when it isn’t Christmas!"},
+ reindeer:{emoji:"🦌",title:"Reindeer fact",text:"Reindeer are adapted to Arctic conditions. Their noses help warm cold air, and their hooves change with the seasons to grip snow and ice."},
+ husky:{emoji:"🐾",title:"Husky fact",text:"Sled dogs are bred for endurance and teamwork. A husky team can travel through snowy terrain while the dogs communicate and work together."},
+ winter:{emoji:"❄️",title:"Winter secret",text:"Snow can make the landscape so quiet that it feels like the whole forest is holding its breath. In the blue twilight, the snow reflects the sky’s colors."},
+ igloo:{emoji:"🏡",title:"Glass igloo magic",text:"Glass-roof cabins let guests watch the night sky from a warm bed. They are popular for Aurora watching, though the lights are never guaranteed."}
+};
+function openFact(k){let f=secrets[k]||secrets.dream;document.getElementById('mEmoji').textContent=f.emoji;document.getElementById('mTitle').textContent=f.title;document.getElementById('mText').textContent=f.text;document.getElementById('modal').classList.add('show')}
+function closeFact(){document.getElementById('modal').classList.remove('show')}
+const snow=document.getElementById('snow');for(let i=0;i<48;i++){let f=document.createElement('span');f.className='flake';f.textContent=['❄','•','✧'][Math.floor(Math.random()*3)];f.style.left=Math.random()*100+'%';f.style.fontSize=(7+Math.random()*15)+'px';f.style.animationDuration=(8+Math.random()*14)+'s';f.style.animationDelay=(-Math.random()*20)+'s';snow.appendChild(f)}
+</script>
+</body>
+</html>
